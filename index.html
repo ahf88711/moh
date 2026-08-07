@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="ملخص أبو علياء — لخّص الرسائل والنصوص الطويلة إلى أهم النقاط بسرعة، مع الحفاظ على الأسماء والأرقام والتواريخ." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="application-name" content="ملخص أبو علياء" />
+  <meta property="og:title" content="ملخص أبو علياء" />
+  <meta property="og:description" content="لخّص أي نص طويل إلى أهم النقاط — بسيط وسريع ومتوافق مع الجوال." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <title>ملخص أبو علياء</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand-badge" aria-hidden="true">📝</div>
+      <h1>ملخص أبو علياء</h1>
+      <p class="subtitle">ألصق النص الطويل واحصل على أهم النقاط فورًا</p>
+    </header>
+
+    <main class="card">
+      <div class="label-row">
+        <label class="label" for="inputText">النص المراد تلخيصه</label>
+        <button type="button" id="sampleBtn" class="link-btn">مثال تجريبي</button>
+      </div>
+      <textarea
+        id="inputText"
+        class="textarea"
+        rows="10"
+        placeholder="الصق هنا الرسالة أو النص الطويل..."
+        autocomplete="off"
+        spellcheck="true"
+      ></textarea>
+
+      <div class="meta-row">
+        <span id="charCount" class="hint">0 حرف</span>
+        <button type="button" id="clearBtn" class="link-btn" hidden>مسح النص</button>
+      </div>
+
+      <fieldset class="length-group">
+        <legend>طول الملخص</legend>
+        <div class="length-options" role="radiogroup" aria-label="طول الملخص">
+          <label class="chip">
+            <input type="radio" name="length" value="short" />
+            <span>مختصر</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="length" value="medium" checked />
+            <span>متوسط</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="length" value="detailed" />
+            <span>مفصل</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="summarizeBtn" class="btn btn-primary">
+        تلخيص
+      </button>
+
+      <section id="resultSection" class="result" hidden>
+        <div class="result-header">
+          <h2>أهم النقاط</h2>
+          <button type="button" id="copyBtn" class="btn btn-secondary">نسخ الملخص</button>
+        </div>
+        <ul id="summaryList" class="summary-list"></ul>
+        <p id="resultMeta" class="result-meta"></p>
+        <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <p id="errorMsg" class="error" role="alert" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-brand">ملخص أبو علياء</p>
+      <p>
+        التلخيص استخراجي: يعتمد فقط على جمل النص الأصلي.
+        لا يختلق معلومات، ويحافظ على الأسماء والأرقام والتواريخ والمبالغ المهمة.
+      </p>
+    </footer>
+  </div>
+
+  <script src="summarizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

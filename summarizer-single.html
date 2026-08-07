@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="ملخص أبو علياء — لخّص الرسائل والنصوص الطويلة إلى أهم النقاط بسرعة، مع الحفاظ على الأسماء والأرقام والتواريخ." />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="application-name" content="ملخص أبو علياء" />
+  <meta property="og:title" content="ملخص أبو علياء" />
+  <meta property="og:description" content="لخّص أي نص طويل إلى أهم النقاط — بسيط وسريع ومتوافق مع الجوال." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <title>ملخص أبو علياء</title>
+  <style>
+:root {
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --primary-soft: #ccfbf1;
+  --border: #e2e8f0;
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --radius: 16px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Apple Color Emoji", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, #ccfbf1 0%, transparent 40%),
+    radial-gradient(circle at bottom left, #e0f2fe 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.page {
+  width: min(720px, 100% - 1.5rem);
+  margin: 0 auto;
+  padding: 1.25rem 0 calc(2rem + var(--safe-bottom));
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.brand-badge {
+  width: 3.1rem;
+  height: 3.1rem;
+  margin: 0 auto 0.55rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #ccfbf1, #e0f2fe);
+  border: 1px solid #99f6e4;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 4.5vw, 2.05rem);
+  font-weight: 800;
+  color: #115e59;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.label-row .label {
+  margin-bottom: 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text);
+  background: #fafafa;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.45rem;
+  min-height: 1.4rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.length-group {
+  border: 0;
+  margin: 1rem 0 0.9rem;
+  padding: 0;
+}
+
+.length-group legend {
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  padding: 0;
+}
+
+.length-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip span {
+  display: block;
+  text-align: center;
+  padding: 0.7rem 0.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.chip input:checked + span {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: #115e59;
+}
+
+.chip input:focus-visible + span {
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  margin-top: 0.25rem;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  width: auto;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  background: #ecfeff;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+  font-size: 0.92rem;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #ccfbf1;
+}
+
+.result {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.result-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #115e59;
+}
+
+.summary-list {
+  margin: 0;
+  padding: 0 1.15rem 0 0;
+  list-style: disc;
+}
+
+.summary-list li {
+  margin: 0.45rem 0;
+  padding-right: 0.15rem;
+  line-height: 1.75;
+}
+
+.result-meta {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.copy-status {
+  margin: 0.45rem 0 0;
+  min-height: 1.2rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.error {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 0.95rem;
+}
+
+.footer {
+  margin-top: 1.1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.footer-brand {
+  margin-bottom: 0.25rem !important;
+  font-weight: 800;
+  color: #0f766e;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 420px) {
+  .page {
+    width: min(100% - 1rem, 720px);
+  }
+
+  .card {
+    padding: 0.95rem;
+  }
+
+  .result-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand-badge" aria-hidden="true">📝</div>
+      <h1>ملخص أبو علياء</h1>
+      <p class="subtitle">ألصق النص الطويل واحصل على أهم النقاط فورًا</p>
+    </header>
+
+    <main class="card">
+      <div class="label-row">
+        <label class="label" for="inputText">النص المراد تلخيصه</label>
+        <button type="button" id="sampleBtn" class="link-btn">مثال تجريبي</button>
+      </div>
+      <textarea
+        id="inputText"
+        class="textarea"
+        rows="10"
+        placeholder="الصق هنا الرسالة أو النص الطويل..."
+        autocomplete="off"
+        spellcheck="true"
+      ></textarea>
+
+      <div class="meta-row">
+        <span id="charCount" class="hint">0 حرف</span>
+        <button type="button" id="clearBtn" class="link-btn" hidden>مسح النص</button>
+      </div>
+
+      <fieldset class="length-group">
+        <legend>طول الملخص</legend>
+        <div class="length-options" role="radiogroup" aria-label="طول الملخص">
+          <label class="chip">
+            <input type="radio" name="length" value="short" />
+            <span>مختصر</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="length" value="medium" checked />
+            <span>متوسط</span>
+          </label>
+          <label class="chip">
+            <input type="radio" name="length" value="detailed" />
+            <span>مفصل</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="summarizeBtn" class="btn btn-primary">
+        تلخيص
+      </button>
+
+      <section id="resultSection" class="result" hidden>
+        <div class="result-header">
+          <h2>أهم النقاط</h2>
+          <button type="button" id="copyBtn" class="btn btn-secondary">نسخ الملخص</button>
+        </div>
+        <ul id="summaryList" class="summary-list"></ul>
+        <p id="resultMeta" class="result-meta"></p>
+        <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <p id="errorMsg" class="error" role="alert" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-brand">ملخص أبو علياء</p>
+      <p>
+        التلخيص استخراجي: يعتمد فقط على جمل النص الأصلي.
+        لا يختلق معلومات، ويحافظ على الأسماء والأرقام والتواريخ والمبالغ المهمة.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+/**
+ * Arabic Extractive Summarizer
+ * -----------------------------
+ * Pipeline (math-first, no generation / no hallucination):
+ *  1) Normalize Arabic orthography
+ *  2) Split into candidate sentences
+ *  3) Tokenize + build TF-IDF vectors
+ *  4) Build sentence similarity graph (cosine)
+ *  5) TextRank (power iteration of row-stochastic matrix)
+ *  6) Feature boosts: numbers, dates, money, names, position, length
+ *  7) MMR selection for non-redundant coverage
+ *  8) Return selected original sentences as bullet points
+ */
+
+(function (global) {
+  "use strict";
+
+  const ARABIC_STOPWORDS = new Set([
+    "في", "من", "على", "إلى", "الى", "عن", "مع", "هذا", "هذه", "ذلك", "تلك",
+    "التي", "الذي", "الذين", "اللذين", "اللتين", "ما", "لا", "لم", "لن", "قد",
+    "كان", "كانت", "يكون", "تكون", "إن", "ان", "أن", "ان", "أو", "او", "ثم",
+    "بعد", "قبل", "حتى", "بين", "كل", "بعض", "أي", "اي", "هو", "هي", "هم",
+    "هن", "أنا", "انا", "نحن", "أنت", "انت", "أنتم", "انتم", "هناك", "هنا",
+    "أيضا", "ايضا", "كذلك", "غير", "فقط", "جدا", "أكثر", "اكثر", "أقل", "اقل",
+    "خلال", "عند", "عندما", "حيث", "إذا", "اذا", "لو", "لأن", "لان", "بسبب",
+    "حول", "ضد", "نحو", "فوق", "تحت", "أمام", "امام", "خلف", "الآن", "الان",
+    "اليوم", "أمس", "امس", "غدا", "غداً", "و", "ف", "ب", "ك", "ل", "ال",
+    "يا", "لقد", "سوف", "س", "إنما", "انما", "أما", "اما", "لكن", "بل",
+    "ولا", "وما", "وفي", "ومن", "وعن", "وهو", "وهي", "وقد", "كما", "به",
+    "بها", "بهم", "فيه", "فيها", "عليه", "عليها", "له", "لها", "لهم",
+    "ذلك", "هؤلاء", "أولئك", "اولا", "أولا", "أيضاً", "جداً", "مثل", "دون",
+    "سواء", "عبر", "ضمن", "لدي", "لدى", "منذ", "ريثما", "بينما", "أثناء",
+    "اثناء", "لكي", "لكيلا", "إلا", "الا", "إذ", "اذ", "إذن", "اذاً", "إذن",
+  ]);
+
+  const MONEY_RE =
+    /(?:\d[\d,]*(?:\.\d+)?\s*(?:ريال|ريالاً|ريالا|ر\.?س|SAR|USD|\$|\$|يورو|دولار|درهم|دينار|جنيه)|(?:ريال|ريالاً|ريالا|دولار|يورو|درهم|دينار)\s*\d[\d,]*(?:\.\d+)?)/giu;
+
+  const DATE_RE =
+    /(?:\d{1,2}[\/\-.\s]\d{1,2}[\/\-.\s]\d{2,4}|\d{4}[\/\-.\s]\d{1,2}[\/\-.\s]\d{1,2}|(?:يوم\s+)?(?:الأحد|الإثنين|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)|(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)|(?:محرم|صفر|ربيع\s*الأول|ربيع\s*الآخر|جمادى\s*الأولى|جمادى\s*الآخرة|رجب|شعبان|رمضان|شوال|ذو\s*القعدة|ذو\s*الحجة))/giu;
+
+  const NUMBER_RE = /(?:\d[\d,]*(?:\.\d+)?%?|[٠-٩]+(?:[٫,]\d+)?%?)/gu;
+
+  const NAME_HINT_RE =
+    /(?:السيد|الأستاذ|الاستاذ|الدكتور|د\.|م\.|أ\.|المهندس|الشيخ|الأستاذة|الاستاذه|السيدة)\s+[\u0600-\u06FF]{2,}|(?:الأستاذ|الاستاذ|الدكتور|المهندس)\s+[\u0600-\u06FF]{2,}/gu;
+
+  const LENGTH_RATIO = {
+    short: 0.18,
+    medium: 0.32,
+    detailed: 0.48,
+  };
+
+  const LENGTH_BOUNDS = {
+    short: { min: 2, max: 4 },
+    medium: { min: 3, max: 7 },
+    detailed: { min: 5, max: 12 },
+  };
+
+  function normalizeArabic(text) {
+    return String(text || "")
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // tashkeel + tatweel
+      .replace(/[إأآا]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[ـ]/g, "")
+      .replace(/[^\S\n]+/g, " ")
+      .trim();
+  }
+
+  function splitSentences(text) {
+    const cleaned = String(text || "")
+      .replace(/\r\n/g, "\n")
+      .replace(/[ \t]+\n/g, "\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+
+    if (!cleaned) return [];
+
+    // Prefer paragraph / line boundaries, then punctuation
+    const rough = cleaned
+      .split(/(?<=[\.\!\?\u061F\u06D4\u2026])\s+|\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const sentences = [];
+    for (const part of rough) {
+      // Further split very long chunks on Arabic/English connectors if needed
+      if (part.length > 280 && /[،,;؛]/.test(part)) {
+        const pieces = part.split(/(?<=[،,;؛])\s+/).map((s) => s.trim()).filter(Boolean);
+        let buf = "";
+        for (const p of pieces) {
+          if (!buf) {
+            buf = p;
+            continue;
+          }
+          if ((buf + " " + p).length < 180) {
+            buf += " " + p;
+          } else {
+            sentences.push(buf);
+            buf = p;
+          }
+        }
+        if (buf) sentences.push(buf);
+      } else {
+        sentences.push(part);
+      }
+    }
+
+    // Drop ultra-short noise
+    return sentences.filter((s) => s.replace(/\s+/g, "").length >= 8);
+  }
+
+  function tokenize(sentence) {
+    const norm = normalizeArabic(sentence).toLowerCase();
+    const tokens = norm.match(/[\u0600-\u06FFa-z0-9٠-٩]+/giu) || [];
+    return tokens.filter((t) => t.length > 1 && !ARABIC_STOPWORDS.has(t));
+  }
+
+  function buildTfIdf(docsTokens) {
+    const n = docsTokens.length;
+    const df = new Map();
+
+    for (const tokens of docsTokens) {
+      const seen = new Set(tokens);
+      for (const t of seen) df.set(t, (df.get(t) || 0) + 1);
+    }
+
+    const idf = new Map();
+    for (const [term, freq] of df.entries()) {
+      // Smooth IDF: log((N+1)/(df+1)) + 1
+      idf.set(term, Math.log((n + 1) / (freq + 1)) + 1);
+    }
+
+    const vectors = docsTokens.map((tokens) => {
+      const tf = new Map();
+      for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1);
+      const maxTf = Math.max(1, ...tf.values());
+      const vec = new Map();
+      let normSq = 0;
+      for (const [term, count] of tf.entries()) {
+        // Augmented TF * IDF
+        const val = (0.5 + 0.5 * (count / maxTf)) * (idf.get(term) || 0);
+        if (val > 0) {
+          vec.set(term, val);
+          normSq += val * val;
+        }
+      }
+      return { vec, norm: Math.sqrt(normSq) || 1 };
+    });
+
+    return vectors;
+  }
+
+  function cosine(a, b) {
+    if (!a.norm || !b.norm) return 0;
+    let dot = 0;
+    // Iterate smaller map
+    const [small, large] = a.vec.size <= b.vec.size ? [a, b] : [b, a];
+    for (const [term, val] of small.vec.entries()) {
+      const other = large.vec.get(term);
+      if (other) dot += val * other;
+    }
+    return dot / (a.norm * b.norm);
+  }
+
+  /**
+   * TextRank via power iteration on a symmetric similarity graph.
+   * score_{k+1} = d * M * score_k + (1-d)/n
+   */
+  function textRank(vectors, { damping = 0.85, iters = 40, eps = 1e-6 } = {}) {
+    const n = vectors.length;
+    if (n === 0) return [];
+    if (n === 1) return [1];
+
+    // Similarity matrix (thresholded)
+    const sim = Array.from({ length: n }, () => new Float64Array(n));
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const c = cosine(vectors[i], vectors[j]);
+        const w = c > 0.05 ? c : 0;
+        sim[i][j] = w;
+        sim[j][i] = w;
+      }
+    }
+
+    // Row-normalize to stochastic matrix
+    const outDeg = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let j = 0; j < n; j++) s += sim[i][j];
+      outDeg[i] = s;
+    }
+
+    let score = new Float64Array(n).fill(1 / n);
+    const teleport = (1 - damping) / n;
+
+    for (let k = 0; k < iters; k++) {
+      const next = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        let sum = 0;
+        for (let j = 0; j < n; j++) {
+          if (outDeg[j] > 0 && sim[j][i] > 0) {
+            sum += (sim[j][i] / outDeg[j]) * score[j];
+          }
+        }
+        // dangling nodes redistribute uniformly
+        let dangling = 0;
+        for (let j = 0; j < n; j++) {
+          if (outDeg[j] === 0) dangling += score[j];
+        }
+        next[i] = teleport + damping * (sum + dangling / n);
+      }
+
+      let delta = 0;
+      for (let i = 0; i < n; i++) delta += Math.abs(next[i] - score[i]);
+      score = next;
+      if (delta < eps) break;
+    }
+
+    // Normalize to [0,1]
+    let max = 0;
+    for (let i = 0; i < n; i++) if (score[i] > max) max = score[i];
+    if (max <= 0) return Array.from(score);
+    return Array.from(score, (s) => s / max);
+  }
+
+  function countMatches(text, re) {
+    const m = text.match(re);
+    return m ? m.length : 0;
+  }
+
+  function entityBoost(sentence) {
+    const money = countMatches(sentence, MONEY_RE);
+    const dates = countMatches(sentence, DATE_RE);
+    const numbers = countMatches(sentence, NUMBER_RE);
+    const names = countMatches(sentence, NAME_HINT_RE);
+
+    // Also boost capitalized Latin names and Arabic multi-word person-like tokens
+    const latinNames = (sentence.match(/\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})?\b/g) || []).length;
+
+    // Soft saturation so one dense number line doesn't dominate
+    const soft = (x, cap) => 1 - Math.exp(-x / cap);
+
+    return (
+      0.35 * soft(money, 1.2) +
+      0.25 * soft(dates, 1.5) +
+      0.20 * soft(numbers, 3) +
+      0.15 * soft(names + latinNames, 1.5)
+    );
+  }
+
+  function positionBoost(index, n) {
+    if (n <= 1) return 1;
+    // Emphasize lead + slight end emphasis (news/inverted pyramid + closing call-to-action)
+    const pos = index / (n - 1);
+    const lead = Math.exp(-3.2 * pos); // high at start
+    const tail = Math.exp(-4.5 * (1 - pos)); // mild at end
+    return 0.55 * lead + 0.15 * tail + 0.30; // floor 0.30
+  }
+
+  function lengthPenalty(tokenCount) {
+    // Prefer informative mid-length sentences
+    if (tokenCount < 4) return 0.55;
+    if (tokenCount > 45) return 0.7;
+    // Gaussian-like peak around 12-18 tokens
+    const mu = 14;
+    const sigma = 9;
+    const g = Math.exp(-Math.pow(tokenCount - mu, 2) / (2 * sigma * sigma));
+    return 0.65 + 0.35 * g;
+  }
+
+  function targetCount(nSentences, lengthKey) {
+    const ratio = LENGTH_RATIO[lengthKey] || LENGTH_RATIO.medium;
+    const bounds = LENGTH_BOUNDS[lengthKey] || LENGTH_BOUNDS.medium;
+    let k = Math.round(nSentences * ratio);
+    k = Math.max(bounds.min, Math.min(bounds.max, k));
+    k = Math.max(1, Math.min(nSentences, k));
+    return k;
+  }
+
+  /**
+   * Maximal Marginal Relevance:
+   * argmax_i [ λ * relevance_i - (1-λ) * max_sim(i, selected) ]
+   */
+  function mmrSelect(scores, vectors, k, lambda = 0.72) {
+    const n = scores.length;
+    const selected = [];
+    const remaining = new Set(Array.from({ length: n }, (_, i) => i));
+
+    while (selected.length < k && remaining.size > 0) {
+      let best = -1;
+      let bestVal = -Infinity;
+
+      for (const i of remaining) {
+        let maxSim = 0;
+        for (const j of selected) {
+          const s = cosine(vectors[i], vectors[j]);
+          if (s > maxSim) maxSim = s;
+        }
+        const val = lambda * scores[i] - (1 - lambda) * maxSim;
+        // Tie-break: earlier original order
+        if (val > bestVal + 1e-12 || (Math.abs(val - bestVal) <= 1e-12 && (best === -1 || i < best))) {
+          bestVal = val;
+          best = i;
+        }
+      }
+
+      if (best === -1) break;
+      selected.push(best);
+      remaining.delete(best);
+    }
+
+    return selected;
+  }
+
+  function polishBullet(sentence) {
+    let s = sentence.replace(/\s+/g, " ").trim();
+    // Strip trailing separators that look incomplete after splitting
+    s = s.replace(/[،,;؛:\-–—]+\s*$/u, "").trim();
+    // Ensure terminal punctuation for readability (doesn't invent content)
+    if (!/[.!?…\u061F\u06D4]$/u.test(s)) {
+      s += ".";
+    }
+    return s;
+  }
+
+  function summarize(text, lengthKey = "medium") {
+    const raw = String(text || "").trim();
+    if (!raw) {
+      return { bullets: [], meta: { reason: "empty" } };
+    }
+
+    const sentences = splitSentences(raw);
+    if (sentences.length === 0) {
+      return { bullets: [], meta: { reason: "no_sentences" } };
+    }
+
+    // Very short input: return cleaned lines as-is (still extractive)
+    if (sentences.length === 1) {
+      return {
+        bullets: [polishBullet(sentences[0])],
+        meta: { sentences: 1, selected: 1, length: lengthKey },
+      };
+    }
+
+    const docsTokens = sentences.map(tokenize);
+    const vectors = buildTfIdf(docsTokens);
+    const rankScores = textRank(vectors);
+
+    // Centroid of the document for coverage signal
+    const centroid = { vec: new Map(), norm: 0 };
+    {
+      const acc = new Map();
+      for (const v of vectors) {
+        for (const [t, val] of v.vec.entries()) acc.set(t, (acc.get(t) || 0) + val);
+      }
+      let normSq = 0;
+      for (const [t, val] of acc.entries()) {
+        const avg = val / vectors.length;
+        centroid.vec.set(t, avg);
+        normSq += avg * avg;
+      }
+      centroid.norm = Math.sqrt(normSq) || 1;
+    }
+
+    const finalScores = sentences.map((sent, i) => {
+      const tokens = docsTokens[i];
+      const tr = rankScores[i] || 0;
+      const cov = cosine(vectors[i], centroid);
+      const ent = entityBoost(sent);
+      const pos = positionBoost(i, sentences.length);
+      const len = lengthPenalty(tokens.length);
+
+      // Weighted linear combination (normalized-ish components)
+      const score =
+        0.42 * tr +
+        0.22 * cov +
+        0.20 * ent +
+        0.10 * pos +
+        0.06 * len;
+
+      return score * (tokens.length === 0 ? 0.25 : 1);
+    });
+
+    // Normalize final scores
+    const maxScore = Math.max(...finalScores, 1e-9);
+    const normScores = finalScores.map((s) => s / maxScore);
+
+    const k = targetCount(sentences.length, lengthKey);
+    const picked = mmrSelect(normScores, vectors, k, 0.72);
+
+    // Restore original document order for readable narrative flow
+    picked.sort((a, b) => a - b);
+
+    const bullets = picked.map((i) => polishBullet(sentences[i]));
+
+    return {
+      bullets,
+      meta: {
+        sentences: sentences.length,
+        selected: bullets.length,
+        length: lengthKey,
+      },
+    };
+  }
+
+  global.ArabicSummarizer = {
+    summarize,
+    normalizeArabic,
+    splitSentences,
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const inputText = document.getElementById("inputText");
+  const summarizeBtn = document.getElementById("summarizeBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const sampleBtn = document.getElementById("sampleBtn");
+  const charCount = document.getElementById("charCount");
+  const resultSection = document.getElementById("resultSection");
+  const summaryList = document.getElementById("summaryList");
+  const resultMeta = document.getElementById("resultMeta");
+  const copyBtn = document.getElementById("copyBtn");
+  const copyStatus = document.getElementById("copyStatus");
+  const errorMsg = document.getElementById("errorMsg");
+
+  const SAMPLE_TEXT =
+    "عقدت الشركة اجتماعًا يوم الأحد 12/5/2024 بحضور المهندس أحمد العتيبي والدكتور سارة الخطيب. " +
+    "وبلغ إجمالي المبيعات 250,000 ريال خلال الربع الأول بزيادة 18% عن العام الماضي. " +
+    "كما أعلن الرئيس التنفيذي عن افتتاح فرع جديد في الرياض في يونيو المقبل. " +
+    "من جهة أخرى، أشار الفريق المالي إلى أن التكاليف التشغيلية انخفضت بنسبة 7%. " +
+    "وفي ختام الاجتماع تقرر إطلاق حملة تسويقية جديدة بقيمة 40 ألف ريال. " +
+    "وأكد الحضور أهمية تحسين خدمة العملاء خلال الأشهر القادمة.";
+
+  const LENGTH_LABELS = {
+    short: "مختصر",
+    medium: "متوسط",
+    detailed: "مفصل",
+  };
+
+  function getLength() {
+    const selected = document.querySelector('input[name="length"]:checked');
+    return selected ? selected.value : "medium";
+  }
+
+  function formatCount(n) {
+    return n.toLocaleString("ar-EG");
+  }
+
+  function updateMeta() {
+    const n = inputText.value.length;
+    charCount.textContent = formatCount(n) + " حرف";
+    clearBtn.hidden = n === 0;
+  }
+
+  function showError(message) {
+    errorMsg.hidden = !message;
+    errorMsg.textContent = message || "";
+  }
+
+  function hideResult() {
+    resultSection.hidden = true;
+    summaryList.innerHTML = "";
+    if (resultMeta) resultMeta.textContent = "";
+    copyStatus.textContent = "";
+  }
+
+  function renderSummary(bullets, meta) {
+    summaryList.innerHTML = "";
+    for (const item of bullets) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      summaryList.appendChild(li);
+    }
+    resultSection.hidden = false;
+    copyStatus.textContent = "";
+
+    if (resultMeta && meta) {
+      const lenLabel = LENGTH_LABELS[meta.length] || meta.length;
+      resultMeta.textContent =
+        "عدد النقاط: " +
+        formatCount(bullets.length) +
+        " · الطول: " +
+        lenLabel +
+        (meta.sentences ? " · من " + formatCount(meta.sentences) + " جملة" : "");
+    }
+  }
+
+  function getSummaryPlainText() {
+    const items = Array.from(summaryList.querySelectorAll("li")).map(
+      (li) => "• " + li.textContent
+    );
+    return items.join("\n");
+  }
+
+  async function copySummary() {
+    const text = getSummaryPlainText();
+    if (!text) return;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      copyStatus.textContent = "تم نسخ الملخص";
+      setTimeout(() => {
+        if (copyStatus.textContent === "تم نسخ الملخص") copyStatus.textContent = "";
+      }, 2000);
+    } catch (err) {
+      copyStatus.textContent = "تعذر النسخ — حدّد النص وانسخه يدويًا";
+    }
+  }
+
+  function runSummarize() {
+    showError("");
+    copyStatus.textContent = "";
+
+    const text = inputText.value.trim();
+    if (!text) {
+      hideResult();
+      showError("الرجاء لصق نص أولاً.");
+      inputText.focus();
+      return;
+    }
+
+    if (text.length < 20) {
+      hideResult();
+      showError("النص قصير جدًا. ألصق رسالة أطول قليلًا للحصول على ملخص مفيد.");
+      return;
+    }
+
+    summarizeBtn.disabled = true;
+    summarizeBtn.textContent = "جاري التلخيص...";
+
+    requestAnimationFrame(() => {
+      try {
+        if (!window.ArabicSummarizer || typeof window.ArabicSummarizer.summarize !== "function") {
+          hideResult();
+          showError("تعذر تحميل محرك التلخيص. حدّث الصفحة وحاول مجددًا.");
+          return;
+        }
+
+        const result = window.ArabicSummarizer.summarize(text, getLength());
+        if (!result.bullets || result.bullets.length === 0) {
+          hideResult();
+          showError("لم نتمكن من استخراج نقاط واضحة. جرّب نصًا أوضح أو أطول.");
+          return;
+        }
+        renderSummary(result.bullets, result.meta);
+        resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (e) {
+        hideResult();
+        showError("حدث خطأ أثناء التلخيص. حاول مرة أخرى.");
+        console.error(e);
+      } finally {
+        summarizeBtn.disabled = false;
+        summarizeBtn.textContent = "تلخيص";
+      }
+    });
+  }
+
+  inputText.addEventListener("input", updateMeta);
+
+  clearBtn.addEventListener("click", () => {
+    inputText.value = "";
+    updateMeta();
+    hideResult();
+    showError("");
+    inputText.focus();
+  });
+
+  if (sampleBtn) {
+    sampleBtn.addEventListener("click", () => {
+      inputText.value = SAMPLE_TEXT;
+      updateMeta();
+      showError("");
+      hideResult();
+      inputText.focus();
+    });
+  }
+
+  summarizeBtn.addEventListener("click", runSummarize);
+  copyBtn.addEventListener("click", copySummary);
+
+  inputText.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      runSummarize();
+    }
+  });
+
+  updateMeta();
+})();
+
+</script>
+</body>
+</html>
